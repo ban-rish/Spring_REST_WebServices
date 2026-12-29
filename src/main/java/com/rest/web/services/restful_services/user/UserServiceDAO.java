@@ -25,7 +25,12 @@ public class UserServiceDAO {
 
     public Users findOne(int id){
         Predicate<? super Users> predicate = user -> user.getId().equals(id);
-        return users.stream().filter(predicate).findFirst().get();
+        return users.stream().filter(predicate).findFirst().orElse(null);
+    }
+
+    public void deleteUser(int id){
+        Predicate<? super Users> predicate = user -> user.getId().equals(id);
+        users.removeIf(predicate);
     }
 
     public Users save(Users user) {
